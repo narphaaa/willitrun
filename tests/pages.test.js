@@ -52,3 +52,33 @@ test("generator writes every page and a matching sitemap", () => {
     rmSync(out, { recursive: true, force: true });
   }
 });
+
+// Search Console flags links that redirect ("Page with redirect"). GitHub Pages
+// 301s http:// and folder URLs without a trailing slash, so every link to our
+// own pages must be https, use one base URL and end in "/".
+test("links to our own pages never hit a redirect", () => {
+  const out = mkdtempSync(join(tmpdir(), "willitrun-"));
+  try {
+    const script = new URL("../scripts/generate-pages.js", import.meta.url).pathname;
+    execFileSync(process.execPath, [script, out]);
+    const files = execFileSync("find", [out, "-name", "*.html", "-o", "-name", "*.xml", "-o", "-name", "llms.txt"])
+      .toString().trim().split("\n");
+    const base = readFileSync(join(out, "index.html"), "utf8").match(/rel="canonical" href="([^"]+)"/)[1];
+    assert.match(base, /^https:\/\/[^/]+\/willitrun\/$/);
+    const isFile = (u) => /\.[a-z0-9]+$/i.test(u.split(/[?#]/)[0]);
+
+    for (const file of files) {
+      const text = readFileSync(file, "utf8");
+      for (const [u] of text.matchAll(/https?:\/\/[a-z0-9-]+\.github\.io\/willitrun[^"'<>\s)]*/gi)) {
+        assert.ok(u.startsWith(base), `${file}: ${u} is not under ${base}`);
+        if (!isFile(u)) assert.match(u.split(/[?#]/)[0], /\/$/, `${file}: ${u} has no trailing slash`);
+      }
+      for (const [, href] of text.matchAll(/href="([^"]*)"/g)) {
+        if (/^[a-z]+:|^#|^$/i.test(href) || isFile(href)) continue;
+        assert.match(href.split(/[?#]/)[0], /(^|\/)$/, `${file}: href "${href}" has no trailing slash`);
+      }
+    }
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
+});

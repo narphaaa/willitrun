@@ -2,6 +2,10 @@
 
 Each entry: what changed, and why (which signal or problem led to it).
 
+## 2026-12-22
+- **New address: narphaaa.github.io/willitrun** (#17). The GitHub account was renamed, and GitHub Pages doesn't redirect the old address, so canonical links, the sitemap and share tags all pointed at a 404. *Why:* the site would have dropped out of search.
+- **Test that our own links never redirect.** Every sitemap entry, canonical and internal link must be https, use the one base URL and end in "/". *Why:* Search Console flagged "Page with redirect" on the old site; GitHub Pages 301s http:// and folder URLs without the trailing slash.
+
 ## 2026-12-11
 - **5 more models** (#7): FLUX.2 [klein] 9B, LTX-2.3 22B, Qwen3 8B, 14B and 32B, all checked against weight-file headers, configs and ComfyUI's official templates. *Why:* a competitor covers them, and they're among the most-downloaded current models.
 - **Weekly automatic price updates** (#5). `scripts/update-prices.js` reads RunPod's pricing page and Vast.ai's live offers; a GitHub Action runs the tests and commits them every Monday. *Why:* rental prices change weekly and were going stale.
