@@ -10,7 +10,7 @@ body:
     attributes:
       label: Calculator link
       description: Copy the URL from the calculator; it includes your settings.
-      placeholder: https://potionxyz.github.io/willitrun/?model=flux1-dev&precision=fp8&gpu=rtx-4070
+      placeholder: https://narphaaa.github.io/willitrun/?model=flux1-dev&precision=fp8&gpu=rtx-4070
     validations:
       required: true
   - type: input
