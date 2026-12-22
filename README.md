@@ -2,7 +2,7 @@
 
 **Will this AI model run on my GPU?** A small web tool that estimates how much VRAM an image, video or LLM model needs, whether it fits on a given GPU, roughly how fast it will be, and what it costs to rent a GPU that can run it.
 
-**Live demo:** https://potionxyz.github.io/willitrun/
+**Live demo:** https://narphaaa.github.io/willitrun/
 
 ![willitrun homepage: "Will this AI model run on my GPU?"](docs/screenshot.png)
 
@@ -20,7 +20,7 @@
 - Rental prices from RunPod and Vast.ai, averaged, each with a "last checked" date and updated automatically every week
 - A table of every GPU that can run your setup, sortable by headroom, speed or price
 - Shareable links (your settings are saved in the URL), dark mode, works on mobile
-- A static page for every model, every GPU and every model + GPU pair (e.g. [Can I run FLUX.1 on an RTX 4070?](https://potionxyz.github.io/willitrun/can-i-run/flux1-dev/rtx-4070/)), generated from the data
+- A static page for every model, every GPU and every model + GPU pair (e.g. [Can I run FLUX.1 on an RTX 4070?](https://narphaaa.github.io/willitrun/can-i-run/flux1-dev/rtx-4070/)), generated from the data
 - No framework, no backend; the calculator itself needs no build step
 
 ## Why I built this
@@ -183,7 +183,7 @@ Everything else was checked against an official source (NVIDIA whitepapers and d
 
 VRAM for every GPU is verified. If you can point to an official source for any of these, please [send a fix](CONTRIBUTING.md).
 
-If your real-world numbers differ, please [report it](https://github.com/potionxyz/willitrun/issues/new?template=wrong-estimate.yml) with your settings and measured peak VRAM. That's how the constants get better.
+If your real-world numbers differ, please [report it](https://github.com/narphaaa/willitrun/issues/new?template=wrong-estimate.yml) with your settings and measured peak VRAM. That's how the constants get better.
 
 ## Adding a model or GPU
 
