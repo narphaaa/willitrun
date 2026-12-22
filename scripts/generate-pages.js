@@ -33,7 +33,7 @@ import {
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = resolve(ROOT, process.argv[2] ?? "_site");
-const BASE_URL = "https://potionxyz.github.io/willitrun";
+const BASE_URL = "https://narphaaa.github.io/willitrun";
 const FONTS_URL = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500&display=swap";
 
 // Precisions from largest to smallest, so the first one that fits is the
@@ -246,18 +246,18 @@ ${extraLd.map((ld) => `  <script type="application/ld+json">${JSON.stringify(ld)
   <header class="site-header">
     <div class="wrap topbar">
       <a class="wordmark" href="${rel}">willitrun</a>
-      <nav class="site-nav" aria-label="Main"><a href="${rel}">Calculator</a><a href="${rel}models/">Models</a><a href="${rel}gpus/">GPUs</a><a href="https://github.com/potionxyz/willitrun">GitHub</a></nav>
+      <nav class="site-nav" aria-label="Main"><a href="${rel}">Calculator</a><a href="${rel}models/">Models</a><a href="${rel}gpus/">GPUs</a><a href="https://github.com/narphaaa/willitrun">GitHub</a></nav>
     </div>
   </header>
   <main class="wrap">
     <p class="crumbs">${crumbHtml}</p>
 ${body(rel)}
-    <p class="feedback small"><a data-track="feedback/report" href="https://github.com/potionxyz/willitrun/issues/new?template=wrong-estimate.yml&amp;link=${encodeURIComponent(url)}">Measured something different? Report it</a><span aria-hidden="true"> · </span><a data-track="feedback/request" href="https://github.com/potionxyz/willitrun/issues/new?template=add-model-or-gpu.yml">Missing a model or GPU? Ask for it</a></p>
-    <p class="muted small">Estimates, not guarantees. They come from the same formulas as the calculator, explained in the <a href="https://github.com/potionxyz/willitrun#how-the-estimate-works">README</a>. Spotted a wrong number? <a href="https://github.com/potionxyz/willitrun/blob/main/CONTRIBUTING.md">Send a fix</a>. Data last checked ${dataChecked}.</p>
+    <p class="feedback small"><a data-track="feedback/report" href="https://github.com/narphaaa/willitrun/issues/new?template=wrong-estimate.yml&amp;link=${encodeURIComponent(url)}">Measured something different? Report it</a><span aria-hidden="true"> · </span><a data-track="feedback/request" href="https://github.com/narphaaa/willitrun/issues/new?template=add-model-or-gpu.yml">Missing a model or GPU? Ask for it</a></p>
+    <p class="muted small">Estimates, not guarantees. They come from the same formulas as the calculator, explained in the <a href="https://github.com/narphaaa/willitrun#how-the-estimate-works">README</a>. Spotted a wrong number? <a href="https://github.com/narphaaa/willitrun/blob/main/CONTRIBUTING.md">Send a fix</a>. Data last checked ${dataChecked}.</p>
   </main>
   <footer class="wrap site-footer">
     <p>willitrun: VRAM, speed and rental cost for AI models</p>
-    <p>Open source (MIT) · <a href="https://github.com/potionxyz/willitrun">GitHub</a></p>
+    <p>Open source (MIT) · <a href="https://github.com/narphaaa/willitrun">GitHub</a></p>
   </footer>
 </body>
 </html>
@@ -296,7 +296,7 @@ function breakdownHtml(estimate) {
 function unverifiedNote(...entries) {
   const names = entries.filter((e) => !e.verified).map((e) => esc(e.name));
   return names.length
-    ? `<p class="muted small">⚠ Some numbers for ${names.join(" and ")} haven't been verified against a primary source yet (see <a href="https://github.com/potionxyz/willitrun/tree/main/data">the data files</a>).</p>`
+    ? `<p class="muted small">⚠ Some numbers for ${names.join(" and ")} haven't been verified against a primary source yet (see <a href="https://github.com/narphaaa/willitrun/tree/main/data">the data files</a>).</p>`
     : "";
 }
 
@@ -848,7 +848,7 @@ ${models.map((m) => `- [${m.name.replace(/[[\]]/g, "\\$&")} VRAM requirements]($
 ${gpus.map((g) => `- [${g.name}](${BASE_URL}/gpus/${g.id}/): ${g.vram_gb} GB`).join("\n")}
 
 ## Source
-- [GitHub repository, formulas and data](https://github.com/potionxyz/willitrun)
+- [GitHub repository, formulas and data](https://github.com/narphaaa/willitrun)
 `;
 writeFileSync(join(OUT, "llms.txt"), llms);
 

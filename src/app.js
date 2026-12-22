@@ -68,7 +68,7 @@ async function init() {
 // cookies. Only real user actions are counted, not the initial page load.
 // ---------------------------------------------------------------------------
 
-const GITHUB = "https://github.com/potionxyz/willitrun";
+const GITHUB = "https://github.com/narphaaa/willitrun";
 
 function track(path) {
   window.goatcounter?.count?.({ path, title: path, event: true });
